@@ -8,6 +8,7 @@
 <link rel="icon" href="assets/icon128.png" type="image/png">
 <link rel="canonical" href="https://ytsort.lunarwerx.com/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="YTSort">
 <meta property="og:title" content="YTSort: Sort any YouTube playlist by duration">
 <meta property="og:description" content="Reorder any playlist you own by video length, shortest or longest first, in seconds. Free bookmarklet, userscript, or Chrome extension.">
 <meta property="og:url" content="https://ytsort.lunarwerx.com/">
@@ -343,7 +344,8 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
         {
           "@type": "Organization",
           "@id": "https://lunarwerx.com/#org",
-          "name": "LunarWerx Studios",
+          "name": "LunarWerx",
+          "legalName": "LunarWerx LLC",
           "url": "https://lunarwerx.com/",
           "logo": "https://lunarwerx.com/logowhite.webp",
           "sameAs": [
@@ -483,7 +485,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
   <div class="wrap">
     <span class="pill"><b>●</b>&nbsp; Free &amp; open source · No account required</span>
     <h1>Sort any YouTube playlist by <span class="accent">duration</span>.</h1>
-    <p class="sub">Reorder a playlist you own by video length, shortest or longest first, in seconds, and it verifies the result.</p>
+    <p class="sub" id="about">YTSort is a free bookmarklet, userscript or Chrome extension that reorders a YouTube playlist you own by video length, shortest or longest first, then verifies the result.</p>
     <div class="cta-row">
       <a class="bm" id="bm-hero" data-tip="Drag to your bookmarks bar" aria-label="YTSort bookmarklet: drag to your bookmarks bar"
         href="javascript:(function(){var U='https://raw.githubusercontent.com/LunarWerxs/YTSort/main/extension/ytsort2.user.js';fetch(U,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(c){var run=c;try{if(window.trustedTypes&&trustedTypes.createPolicy){run=trustedTypes.createPolicy('ytsort-loader-'+Date.now(),{createScript:function(s){return s}}).createScript(c)}}catch(e){}(0,eval)(run)}).catch(function(e){alert('YTSort failed to load: '+e.message)})})();">
@@ -723,6 +725,14 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
       <a href="https://greasyfork.org/en/scripts/552228" target="_blank" rel="noopener">Greasy Fork</a>
       <a href="https://github.com/LunarWerxs/YTSort/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a>
       <a href="https://github.com/LunarWerxs/YTSort/issues" target="_blank" rel="noopener">Report an issue</a>
+    </div>
+    <div class="flinks">
+      <a href="/#about">About</a>
+      <a href="/#install">Install</a>
+      <a href="/#features">Features</a>
+      <a href="/#how">How it works</a>
+      <a href="/#faq">FAQ</a>
+      <a href="https://lunarwerx.com/#contact">Contact</a>
     </div>
     <div class="flinks siblings">
       <span class="sib-label">More from LunarWerx:</span>
