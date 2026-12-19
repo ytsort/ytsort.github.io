@@ -1,6 +1,6 @@
 # YTSort - full brief
 
-Last updated: 2026-08-23
+Last updated: 2026-12-19
 Home: https://ytsort.lunarwerx.com/
 Source code: https://github.com/LunarWerxs/YTSort
 Publisher: LunarWerx Studios (https://lunarwerx.com/)
@@ -126,6 +126,7 @@ installed and a signed-in YouTube session in that browser.
 ## Links
 
 - Home: https://ytsort.lunarwerx.com/
+- Markdown twin: https://ytsort.lunarwerx.com/index.md
 - Source code: https://github.com/LunarWerxs/YTSort
 - Chrome extension: https://chromewebstore.google.com/detail/sort-youtube-playlist-by/aibpphcngilopehffbmfjmiakmhfpgec
 - Userscript (Greasy Fork): https://greasyfork.org/en/scripts/552228

@@ -1,6 +1,6 @@
 # YTSort
 
-> Sort any YouTube playlist you own by video length, shortest or longest first, in seconds — free, open source, and requires no account.
+> Sort any YouTube playlist you own by video length, shortest or longest first, in seconds: free, open source, and requires no account.
 
 YTSort reorders a playlist you own through YouTube's own reorder API instead of dragging videos one at a time, so a 300-video playlist finishes in seconds and then gets re-read from YouTube's servers so it only reports "done" once the new order is verified. It runs entirely against your own YouTube login in your own browser and installs three ways: a drag-and-drop bookmarklet that always loads the latest version, a Tampermonkey/Violentmonkey userscript, or a zero-permission Chrome/Edge extension. It can also be triggered directly from a `?url=<playlist>` link, which jumps to that playlist on YouTube and sorts it on load with no panel.
 
@@ -17,9 +17,11 @@ YTSort reorders a playlist you own through YouTube's own reorder API instead of 
 
 ## Links
 - Home: https://ytsort.lunarwerx.com/
+- Markdown twin: https://ytsort.lunarwerx.com/index.md
 - Source code: https://github.com/LunarWerxs/YTSort
 - Chrome extension: https://chromewebstore.google.com/detail/sort-youtube-playlist-by/aibpphcngilopehffbmfjmiakmhfpgec
 - Userscript (Greasy Fork): https://greasyfork.org/en/scripts/552228
 - Privacy: https://github.com/LunarWerxs/YTSort/blob/main/PRIVACY.md
 - Report an issue: https://github.com/LunarWerxs/YTSort/issues
-- License: GPL-2.0 — https://github.com/LunarWerxs/YTSort
+- License: GPL-2.0 (https://github.com/LunarWerxs/YTSort)
+- LunarWerx: https://lunarwerx.com/

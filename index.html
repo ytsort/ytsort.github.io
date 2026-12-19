@@ -7,6 +7,7 @@
 <meta name="description" content="Reorder any YouTube playlist you own by video length, shortest or longest first, in seconds. Free bookmarklet, userscript, or Chrome extension.">
 <link rel="icon" href="assets/icon128.png" type="image/png">
 <link rel="canonical" href="https://ytsort.lunarwerx.com/">
+<link rel="alternate" type="text/markdown" href="https://ytsort.lunarwerx.com/index.md">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YTSort">
 <meta property="og:title" content="YTSort: Sort any YouTube playlist by duration">
@@ -33,7 +34,7 @@
     location.replace('https://www.youtube.com/playlist?list=' + encodeURIComponent(listId) + '&ytsort=1');
     return;
   }
-  // ?url was present but unreadable — say so once the page is up (rare; keeps the landing page).
+  // ?url was present but unreadable - say so once the page is up (rare; keeps the landing page).
   document.addEventListener('DOMContentLoaded', function () {
     var n = document.createElement('div');
     n.setAttribute('role', 'alert');
@@ -191,6 +192,19 @@
     padding:18px 22px;color:#ffd9cf;font-size:15px;display:flex;gap:12px}
   .note b{color:#fff}
   .note svg{width:20px;height:20px;fill:#ff7a5c;flex:none;margin-top:2px}
+  .studio-quote{margin:28px 0 0;padding:18px 22px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--red);border-radius:14px}
+  .studio-quote p{color:var(--text);font-size:15px}
+  .studio-quote footer{margin:8px 0 0;padding:0;border:0;font-size:13px;color:var(--dim)}
+  .studio-quote cite{font-style:normal}
+  .compare-wrap{margin-top:24px;overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:14px}
+  table.compare{width:100%;border-collapse:collapse;font-size:14px;min-width:600px;text-align:left}
+  table.compare th,table.compare td{padding:12px 16px;border-bottom:1px solid var(--border)}
+  table.compare tr:last-child th,table.compare tr:last-child td{border-bottom:none}
+  table.compare thead th{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--dim);background:var(--surface2)}
+  table.compare tbody th{color:var(--text);font-weight:700}
+  table.compare td{color:var(--muted)}
+  table.compare tr.hl{background:rgba(230,65,42,.08)}
+  table.compare tr.hl th,table.compare tr.hl td{color:var(--text)}
 
   details.manual{margin-top:28px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:6px 22px}
   details.manual summary{cursor:pointer;color:var(--muted);font-weight:600;padding:16px 0;list-style:none}
@@ -302,9 +316,18 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
       "@graph": [
         {
           "@type": "SoftwareApplication",
-          "sameAs": ["https://github.com/LunarWerxs/YTSort", "https://github.com/ytsort"],
+          "sameAs": [
+            "https://github.com/LunarWerxs/YTSort",
+            "https://github.com/ytsort",
+            "https://chromewebstore.google.com/detail/sort-youtube-playlist-by/aibpphcngilopehffbmfjmiakmhfpgec",
+            "https://greasyfork.org/en/scripts/552228",
+            "https://github.com/LunarWerxs",
+            "https://lunarwerx.com/"
+          ],
           "@id": "https://ytsort.lunarwerx.com/#app",
           "name": "YTSort",
+          "datePublished": "2026-08-23",
+          "dateModified": "2026-12-19",
           "description": "Reorder any YouTube playlist you own by video length, shortest or longest first, in seconds. Free bookmarklet, userscript, or Chrome extension. Made by LunarWerx.",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "Any (Chrome, Edge; also Firefox and others via a Tampermonkey/Violentmonkey userscript)",
@@ -350,7 +373,8 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
           "url": "https://lunarwerx.com/",
           "logo": "https://lunarwerx.com/logowhite.webp",
           "sameAs": [
-            "https://github.com/LunarWerxs"
+            "https://github.com/LunarWerxs",
+            "https://lunarwerx.com/"
           ]
         },
         {
@@ -358,6 +382,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
           "@id": "https://ytsort.lunarwerx.com/#site",
           "name": "YTSort",
           "url": "https://ytsort.lunarwerx.com/",
+          "dateModified": "2026-12-19",
           "publisher": {
             "@id": "https://lunarwerx.com/#org"
           }
@@ -581,6 +606,10 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
       <div class="feat-item"><span class="ic">🌗</span><h3>Light &amp; dark</h3><p>Matches YouTube's theme automatically, panel and all.</p></div>
       <div class="feat-item"><span class="ic">🛟</span><h3>Drag fallback</h3><p>If the fast path is ever unavailable, it falls back to a verified drag-and-drop engine.</p></div>
     </div>
+    <blockquote class="studio-quote">
+      <p>"Fake drag scripts break on long playlists. YTSort v5 calls YouTube's own reorder API directly, then re-reads the playlist from YouTube's servers to confirm the final order."</p>
+      <footer><cite>LunarWerx engineering note</cite></footer>
+    </blockquote>
   </div>
 </section>
 
@@ -667,6 +696,19 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
         <p>Fine for a handful. A 300-video playlist is 300 drags; YTSort does it in seconds.</p>
       </div>
     </div>
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead>
+          <tr><th scope="col">Tool</th><th scope="col">Sorts by duration</th><th scope="col">Uses reorder API</th><th scope="col">Verifies final order</th><th scope="col">300+ videos</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hl"><th scope="row">YTSort</th><td>Yes (shortest or longest)</td><td>Yes (with drag fallback)</td><td>Yes, re-reads server</td><td>Seconds</td></tr>
+          <tr><th scope="row">YouTube built-in sort</th><td>No</td><td>Manual only</td><td>N/A</td><td>Manual drag</td></tr>
+          <tr><th scope="row">Drag-and-drop scripts</th><td>Varies</td><td>No (simulated drag)</td><td>Rarely</td><td>Prone to break</td></tr>
+          <tr><th scope="row">Manual dragging</th><td>Manual</td><td>Manual</td><td>Visual only</td><td>300+ drags</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
@@ -734,6 +776,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
       <a href="/#how">How it works</a>
       <a href="/#faq">FAQ</a>
       <a href="/contact.html">Contact</a>
+      <a href="/index.md">Markdown</a>
     </div>
     <div class="flinks siblings">
       <span class="sib-label">More from LunarWerx:</span>
@@ -742,7 +785,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
       <a href="https://quickdictate.lunarwerx.com" target="_blank" rel="noopener">QuickDictate</a>
       <a href="https://devwebui.lunarwerx.com" target="_blank" rel="noopener">DevWebUI</a>
     </div>
-    <div class="madeby">Made by <a href="https://lunarwerx.com" target="_blank" rel="noopener">LunarWerx</a> · <a href="https://github.com/LunarWerxs" target="_blank" rel="noopener">github.com/LunarWerxs</a> · GPL-2.0. Not affiliated with YouTube or Google. · <span class="updated">Last updated: 2026-08-23</span></div>
+    <div class="madeby">Made by <a href="https://lunarwerx.com" target="_blank" rel="noopener">LunarWerx</a> · <a href="https://github.com/LunarWerxs" target="_blank" rel="noopener">github.com/LunarWerxs</a> · GPL-2.0. Not affiliated with YouTube or Google. · <span class="updated">Last updated: <time datetime="2026-12-19">2026-12-19</time></span></div>
   </div>
 </footer>
 
@@ -814,7 +857,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
     var firstVisit = !w.localStorage.getItem(NEW_KEY);
     // Bump this build stamp whenever index.html changes materially - there is no build
     // step here to derive a version from automatically.
-    var SITE_BUILD = '2026-08-23';
+    var SITE_BUILD = '2026-12-19';
     var params = new URLSearchParams({ iid: id, v: SITE_BUILD });
     if (firstVisit) { params.set('new', '1'); }
     if (d.referrer) {
