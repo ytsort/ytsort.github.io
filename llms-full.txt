@@ -11,8 +11,9 @@ Current build: v5 (a ground-up rebuild)
 
 YTSort reorders a YouTube playlist you own by video length, shortest-first or longest-first,
 using YouTube's own reorder API instead of dragging videos into place one at a time. It
-runs entirely against your own YouTube login, in your own browser, and talks only to
-YouTube. It is free, open source, and requires no account or sign-up beyond
+runs entirely against your own YouTube login, in your own browser, and sorts through
+YouTube itself. It also sends LunarWerx anonymous usage counts (version, page views, how a sort went), never your playlists' contents, titles or IDs.
+It is free, open source, and requires no account or sign-up beyond
 your existing YouTube login.
 
 ## Who it's for
@@ -102,8 +103,8 @@ Q: Do I need to create an account to use it?
 A: No. It runs against your existing YouTube login in your browser; nothing to register.
 
 Q: Is YTSort safe to use?
-A: Yes, the code is public on GitHub, it only talks to YouTube's own servers, and the
-Chrome extension requests zero permissions beyond running on YouTube pages.
+A: Yes, the code is public on GitHub, it sorts through YouTube's own servers, and the
+Chrome extension requests zero permissions beyond running on YouTube pages. It also sends LunarWerx anonymous usage counts (version, page views, how a sort went), never your playlists' contents, titles or IDs.
 
 Q: Does YTSort work offline?
 A: No, sorting needs a live connection to YouTube's reorder API to apply and verify the
