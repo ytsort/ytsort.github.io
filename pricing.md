@@ -4,7 +4,7 @@ Last updated: 2026-12-19
 
 ## Summary
 
-YTSort is free. $0. Forever. There is no paid tier, subscription, trial period, usage limit,
+YTSort is free: $0. There is no paid tier, subscription, trial period, usage limit,
 or account requirement.
 
 ## License
@@ -49,7 +49,7 @@ disclosure: https://github.com/LunarWerxs/YTSort/blob/main/PRIVACY.md and the re
 product: YTSort
 price: 0
 currency: USD
-billing_model: free-forever
+billing_model: free
 license: GPL-2.0
 account_required: false
 byok_costs: none

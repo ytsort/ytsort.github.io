@@ -70,7 +70,7 @@ etc.) discards the custom order YTSort just built.
 
 ## Pricing
 
-Free, $0, forever. Open source under GPL-2.0. No account, subscription, trial, or paid tier.
+Free, $0. Open source under GPL-2.0. No account, subscription, trial, or paid tier.
 See /pricing.md for the machine-readable breakdown.
 
 ## Limitations
