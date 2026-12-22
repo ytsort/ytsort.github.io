@@ -138,83 +138,99 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
   .themer .moon,[data-theme=light] .themer .sun{display:none}
   [data-theme=light] .themer .moon{display:block}
   @media(max-width:960px){.navlinks .hidesm{display:none!important}}
-  @media(max-width:359px){.navlinks .gh{display:none!important}.d-go .btn{padding:0 13px}.slab .btn{white-space:normal}.cta-row .btn{padding:0 16px}}
+  @media(max-width:359px){.navlinks .gh{display:none!important}.slab .btn{white-space:normal}.cta-row .btn{padding:0 16px}}
 
-  /* hero */
-  .hero{padding:26px 0 72px}
-  .hero-top{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:30px}
-  h1{font-size:clamp(50px,17vw,92px);line-height:.86;letter-spacing:-.015em}
-  .sub{font-size:17.5px;line-height:1.5;color:var(--muted);text-wrap:pretty}
-  .hero-copy{margin-top:18px;max-width:600px}
-  .cta-row{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin-top:16px}
-  @media(min-width:640px){h1{font-size:clamp(64px,9.7vw,140px);line-height:.84}h1 .l2{display:block}}
-  /* wide: the copy sits beside the second line, clear of the first line's descenders */
-  @media(min-width:1080px){.hero-top>*{grid-area:1/1}.hero-copy{justify-self:end;width:min(568px,50%);max-width:none;margin:calc(clamp(64px,9.7vw,140px)*1.04) 0 0}}
+  /* hero and nav stay on YouTube's near black in both themes, so nothing clashes with the playlist */
+  nav,.hero{--bg:#0f0f0f;--text:#f1f1f1;--muted:#aaa;--border:#272727;--border2:#525252;--surface:#212121;--surface2:#272727;--red-text:#ff7f66;background:var(--bg);color:var(--text);color-scheme:dark}
+  .hero{padding:16px 0 56px}
+  h1{font-size:clamp(46px,13vw,82px);line-height:.92;letter-spacing:-.012em}
+  .sub{font-size:17px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+  .hero-copy{margin-top:12px;max-width:600px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin-top:14px}
+  .hero-top{margin-bottom:18px}
+  @media(min-width:1080px){.hero-copy{max-width:none;display:flex;gap:36px;align-items:center;justify-content:space-between}.sub{flex:1;min-width:0;max-width:78ch}.cta-row{flex:none}.cta-row .quiet{white-space:nowrap}.cta-row{margin:0;flex-wrap:nowrap}}
 
-  /* the sample playlist */
-  .demo{display:grid;grid-template-columns:minmax(0,1fr);background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
-  .d-head,.d-opts,.d-done{padding:18px 20px}
-  .d-title{font-size:16px;font-weight:700;line-height:1.3}
-  .demo fieldset{border:0;padding:0;min-width:0}
-  .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:12px 0 10px;background:var(--bg);border-radius:12px}
-  .seg label{position:relative;display:grid;place-items:center;min-height:42px;border-radius:9px;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
-  .seg label:hover{color:var(--text)}
-  .seg input{position:absolute;inset:0;opacity:0;cursor:pointer}
-  .seg label:has(:checked){background:var(--surface2);color:var(--text)}
-  .seg label:has(:focus-visible){outline:3px solid var(--red-text);outline-offset:1px}
-  .d-go{display:grid;grid-template-columns:1fr auto;gap:8px}
-  .d-go .btn{min-height:52px}
-  .d-go .main{font-size:17px}
-  .d-go .btn[aria-disabled=true]{opacity:.55;cursor:default}
-  .demo[data-state=sorted] #go{background:transparent;border-color:var(--border2);color:var(--text)}
-  .d-opts{border-top:1px solid var(--border);display:grid;gap:0;font-size:15px;padding-block:12px 16px}
-  .chk{display:flex;gap:11px;align-items:center;min-height:44px;line-height:1.35;cursor:pointer}
-  .chk input{appearance:none;width:22px;height:22px;flex:none;border:2px solid var(--border2);border-radius:6px;background:var(--bg) 50%/14px no-repeat;cursor:pointer}
-  .chk:hover input{border-color:var(--muted)}
-  .chk input:checked{border-color:var(--red);background-color:var(--red);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.500l3.200 3.300L12 3.500' fill='none' stroke='%23fff' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-  .rng{display:flex;align-items:center;gap:8px;padding-left:31px;color:var(--muted)}
-  .rng[data-off]{opacity:.55}
-  .rng input{width:62px;height:40px;padding:0 8px;border-radius:9px;border:1px solid var(--border2);background:var(--bg);color:var(--text);font-size:16px}
-  .d-done{display:grid;gap:12px;padding-top:0}
-  @media(max-width:899px){.d-done{padding-top:16px;border-top:1px solid var(--border)}}
-  .d-done p{font-size:15px;line-height:1.45;color:var(--muted)}
-  .d-done .st{color:var(--text);font-weight:600}
-  .d-done .btn{display:none}
-  .demo[data-state=sorted] .d-done .btn{display:inline-flex}
-  .demo[data-state=sorted] .st::before{content:"";display:inline-block;width:12px;height:6px;border:solid var(--ok);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(2px,-3px);margin-right:9px}
-  .d-list{position:relative;min-width:0;background:var(--bg)}
-  .d-bar{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:46px;padding:0 18px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--border)}
-  .d-bar b{color:var(--text);font-size:15px}
+  /* the sample playlist, laid out like a YouTube playlist page */
+  .demo{--tint:104,88,77;display:grid;grid-template-columns:minmax(0,1fr);gap:8px 24px;font-family:Roboto,'Segoe UI',Arial,sans-serif;line-height:1.4}
+  .yt-side{min-width:0;border-radius:16px;padding:20px;background:linear-gradient(180deg,rgba(var(--tint),.92),rgba(var(--tint),.45) 42%,#1c1c1c 92%);transition:background .3s;display:flex;flex-direction:column;align-items:stretch}
+  .cover{display:block;width:100%;max-width:420px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;align-self:center}
+  .yt-title{font:800 38px/1 var(--disp);margin:16px 0 8px;color:#fff}
+  .yt-owner{font-size:14px;font-weight:700;color:#fff}
+  .yt-meta{font-size:14px;color:rgba(255,255,255,.78);margin-top:2px}
+  .yt-round{display:flex;gap:8px;margin-top:12px}
+  .yt-round span{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.13);display:grid;place-items:center}
+  .yt-pills{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .pill{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;border-radius:20px;border:0;font:600 14px/1 Roboto,'Segoe UI',Arial,sans-serif;background:rgba(255,255,255,.14);color:#fff}
+  .pill.play{background:#fff;color:#0f0f0f}
+  button.pill{cursor:pointer}button.pill:hover{background:rgba(255,255,255,.26)}
+
+  /* the extension's panel, with the extension's own dark styles */
+  .xp{margin-top:14px;border:1px solid rgba(255,255,255,.15);border-radius:12px;background:#212121;color:#f1f1f1;text-align:left}
+  .xp-head{display:flex;justify-content:space-between;gap:8px;padding:10px 16px;font-size:14px;font-weight:600}
+  .xp-head span{font-size:12px;color:#aaa;font-weight:500}
+  .xp-body{padding:2px 16px 12px}
+  .xp-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+  .xp select{border:1px solid rgba(255,255,255,.15);border-radius:8px;height:34px;padding:0 6px;font:13px Roboto,Arial,sans-serif;background:#353535;color:#f1f1f1;max-width:100%}
+  .xp-btn{border:1px solid rgba(255,255,255,.15);border-radius:18px;min-height:36px;padding:0 14px;cursor:pointer;font:500 13.5px/1 Roboto,Arial,sans-serif;background:rgba(255,255,255,.1);color:#f1f1f1}
+  .xp-btn:hover{background:rgba(255,255,255,.2)}
+  .xp-btn[aria-disabled=true]{opacity:.5;cursor:default}
+  .xp-btn.ic{padding:0 11px;font-size:15px;min-width:40px}
+  .xp-btn.stop{color:#ff5a5a}
+  .xp-btn.primary{font-weight:600}
+  .demo[data-state=messy] #go{background:#f1f1f1;border-color:#f1f1f1;color:#0f0f0f}
+  .xp-status{font-size:14px;color:#aaa;min-height:20px;margin:2px 0 6px}
+  .demo[data-state=sorted] .xp-status{color:#6fe0a6}
+  .xp-log{background:#0f0f0f;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:8px 10px;margin-bottom:8px;max-height:104px;overflow:auto;font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+  .xp-log[hidden]{display:none}
+  .xp-brand{border-top:1px solid rgba(255,255,255,.15);padding-top:8px;font-size:12px;color:#aaa;text-align:center}
+  .xp-brand a{color:#3ea6ff;font-weight:600;text-decoration:none}
+  .yt-get{display:none;margin-top:10px;font-size:14px;font-weight:600;color:#fff;text-align:center;min-height:32px}
+  .demo[data-state=sorted] .yt-get{display:block}
+  html:not(.js) .xp{display:none}
+
+  .yt-main{min-width:0}
+  .yt-bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:0 0 6px}
+  .chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;background:#272727;font-size:14px;font-weight:600}
+  .yt-bar p{font-size:14px;color:#aaa}
   #rows{list-style:none;padding:0;counter-reset:n}
-  #rows li{counter-increment:n;position:relative;display:grid;grid-template-columns:20px 60px minmax(0,1fr) auto;grid-template-areas:"n th t d" "n th b d";column-gap:11px;align-items:center;min-height:54px;padding:5px 16px 5px 12px;border-bottom:1px solid var(--border);background:var(--bg)}
-  #rows li:last-child{border-bottom:0}
-  #rows li::before{content:counter(n);grid-area:n;font-size:14px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
-  #rows li.lift{z-index:3;background:var(--surface2);box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
-  .th{grid-area:th;display:block;width:60px;height:34px;border-radius:6px;overflow:hidden}
-  .th svg{display:block;width:100%;height:100%}
-  .t{grid-area:t;font-size:15px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bar{grid-area:b;height:7px}
-  .bar i{display:block;height:100%;width:var(--w);border-radius:4px;background:var(--idle);transition:background .35s}
-  li.ok .bar i{background:var(--bar)}
-  .d{grid-area:d;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
-  @media(min-width:900px){
-    .demo{grid-template-columns:344px minmax(0,1fr);grid-template-rows:auto auto 1fr}
-    .d-head{grid-area:1/1}.d-done{grid-area:2/1}.d-opts{grid-area:3/1;align-self:end}
-    .d-list{grid-area:1/2/4/3;border-left:1px solid var(--border)}
-    #rows li{grid-template-columns:20px 68px 210px minmax(0,1fr) 52px;grid-template-areas:"n th t b d";column-gap:14px;min-height:51px;padding:5px 22px 5px 14px}
-    .th{width:68px;height:39px}.bar{height:20px}.bar i{border-radius:5px}
+  #rows li{counter-increment:n;position:relative;display:grid;grid-template-columns:18px 120px minmax(0,1fr);column-gap:10px;align-items:center;padding:6px 0;border-radius:12px;background:#0f0f0f}
+  #rows li::before{content:counter(n);font-size:14px;color:#aaa;text-align:center;font-variant-numeric:tabular-nums}
+  #rows li.lift{z-index:3;background:#272727;box-shadow:0 14px 30px -12px #000}
+  .th{position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#272727}
+  .th img{display:block;width:100%;height:100%;object-fit:cover}
+  .d{position:absolute;right:4px;bottom:5px;padding:1px 4px;border-radius:4px;background:rgba(0,0,0,.8);color:#fff;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+  .seen{position:absolute;left:0;bottom:0;height:4px;width:var(--p);background:#f03}
+  .seen::after{content:"";position:absolute;left:100%;top:0;bottom:0;width:1000px;background:rgba(255,255,255,.4)}
+  .info{min-width:0;align-self:start;padding-top:2px}
+  .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:600;line-height:1.35;color:#f1f1f1}
+  .by{display:block;font-size:12.5px;color:#aaa;margin-top:4px}
+  .dots{display:none;justify-self:center;color:#f1f1f1}
+  li.ok .d{background:#0b6b3a}
+  @media(min-width:640px){
+    #rows li{grid-template-columns:24px 160px minmax(0,1fr) 40px;column-gap:12px;padding:6px 4px}
+    .t{font-size:16px}.by{font-size:14px}.dots{display:block}
   }
-  /* dry run preview, over the list */
-  .prev{position:absolute;inset:0;z-index:6;background:var(--surface);display:flex;flex-direction:column;padding:16px 18px}
-  .prev[hidden]{display:none}
-  .prev-c{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:10px 0}
-  .prev h4{font-size:14px;color:var(--muted);font-weight:600;padding-bottom:4px}
-  .prev ol{list-style:none;padding:0;counter-reset:p;font-size:14px;line-height:1.3}
-  .prev ol li{counter-increment:p;display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:4px;padding:7px 0;border-bottom:1px solid var(--border)}
-  .prev ol li::before{content:counter(p);color:var(--muted)}
-  .prev ol b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .prev ol span{color:var(--muted);font-variant-numeric:tabular-nums}
-  .prev-b{display:flex;gap:8px;justify-content:flex-end}
+  @media(min-width:900px){.demo{grid-template-columns:344px minmax(0,1fr)}.cover{max-width:272px}.yt-side{padding-top:16px}.yt-title{margin-top:12px}}
+
+  /* the extension's settings and dry run windows */
+  dialog{margin:auto;padding:20px;width:min(92vw,430px);max-height:86vh;border:1px solid rgba(255,255,255,.15);border-radius:12px;background:#212121;color:#f1f1f1;font:14px/1.45 Roboto,'Segoe UI',Arial,sans-serif}
+  dialog::backdrop{background:rgba(0,0,0,.6)}
+  dialog h3{font:700 17px/1.3 Roboto,'Segoe UI',Arial,sans-serif;margin-bottom:8px}
+  dialog .chk{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:40px;cursor:pointer}
+  dialog .chk input{width:18px;height:18px;flex:none}
+  .rng{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:#aaa;min-height:44px}
+  .rng[data-off]{opacity:.45}
+  .rng input{width:72px;height:36px;padding:0 8px;border-radius:6px;border:1px solid rgba(255,255,255,.15);background:#353535;color:#f1f1f1;font-size:16px}
+  .dbtns{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+  #prev{width:min(94vw,640px)}
+  .prev-c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:8px}
+  .prev-c h4{font-size:14px;margin-bottom:4px}
+  .prev-c ol{list-style:none;padding:0;counter-reset:p;min-width:0}
+  .prev-c li{counter-increment:p;display:flex;gap:4px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.15);white-space:nowrap}
+  .prev-c li::before{content:counter(p) "."}
+  .prev-c b{font-weight:400;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+  .prev-c li span{color:#aaa}
+  @media(max-width:600px){.prev-c{grid-template-columns:minmax(0,1fr);gap:12px}}
 
   /* feature scenes: each is drawn finished; .on (in view, motion allowed) plays how it got there */
   .feats{display:grid;gap:56px 32px;margin-top:52px}
@@ -333,7 +349,16 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
   .cmp label{display:flex;gap:14px;align-items:center;margin-top:14px;font-size:15px;color:var(--muted)}
   .cmp input{flex:1;min-width:0;height:44px;accent-color:var(--red);cursor:ew-resize}
   html:not(.js) .cmp label{display:none}
-  .setp{width:100%;max-width:440px;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+  .setp{width:100%;max-width:440px}
+  .setp img{border-radius:14px;box-shadow:var(--shadow)}
+  .shots{display:grid;gap:28px;margin-top:40px;align-items:start}
+  .shots img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:var(--shadow)}
+  .shots figure{min-width:0;max-width:600px}
+  figure{margin:0}
+  figcaption{margin-top:12px;font-size:15px;color:var(--muted);max-width:56ch}
+  figcaption b{color:var(--text)}
+  #screens .panels{margin-top:40px;align-items:start}
+  @media(min-width:900px){.shots{grid-template-columns:2fr 3fr}}
   @media(min-width:900px){.panels{grid-template-columns:1fr 1fr;justify-items:start}.setp{justify-self:end}.cmp,.setp{max-width:500px}}
 
   /* install */
@@ -350,7 +375,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
   .alt p{color:var(--muted);margin:8px 0 14px;max-width:48ch}
   .alt a.t2l{font-weight:650;display:inline-flex;gap:9px;align-items:center;min-height:44px;text-underline-offset:4px}
   @media(min-width:900px){.ins{grid-template-columns:1.25fr 1fr}.slab{grid-row:span 2}.alt{padding:22px 0 0}}
-  @media(max-width:560px){.slab{padding:28px 22px 24px;min-height:0}.stair{display:none}.slab .btn{width:100%;padding:0 10px}.cta-row .quiet{display:none}#rows li{min-height:50px}}
+  @media(max-width:560px){.slab{padding:28px 22px 24px;min-height:0}.stair{display:none}.slab .btn{width:100%;padding:0 10px}.cta-row .quiet{display:none}}
   .bm{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:12px;border:2px dashed var(--red-text);color:var(--text);font-weight:700;font-size:17px;text-decoration:none;cursor:grab;user-select:none}
   .bm:hover{background:var(--red-soft)}
   .bm:active{cursor:grabbing}
@@ -384,7 +409,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
   .lnk{display:grid;gap:36px 64px;margin-top:0}
   @media(min-width:900px){.lnk{grid-template-columns:1fr 1.1fr;align-items:start}}
   .maker{background:var(--surface);border-radius:18px;padding:24px;min-width:0}
-  html:not(.js) :is(.maker,.d-head,.d-opts,.d-done){display:none}
+  html:not(.js) .maker{display:none}
   .maker label{font-weight:650;display:block;margin-bottom:8px}
   .maker input{width:100%;height:50px;border-radius:11px;border:1.5px solid var(--border2);background:var(--bg);padding:0 14px;font-size:16px}
   .maker output{display:block;margin:16px 0;padding:14px;border-radius:11px;background:var(--bg);font:15px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;overflow-wrap:anywhere;min-height:52px}
@@ -452,7 +477,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
   /* the parent-studio arrow only needs its gap where the column meets the screen edge */
   @media(min-width:1290px){.lw-home-group{padding-left:0!important}}
   .lw-home-group{padding-left:1.6rem}
-  @media(max-width:899px){section{padding:64px 0}.wrap{padding:0 20px}.hero{padding:18px 0 48px}.sc{height:270px}.stats{height:auto}.s300{height:280px}}
+  @media(max-width:899px){section{padding:64px 0}.wrap{padding:0 20px}.hero{padding:16px 0 40px}.sc{height:270px}.stats{height:auto}.s300{height:280px}}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
     <!-- ARGUS Analytics Pixel (Connections, analytics.connectionsapi.com).
@@ -515,7 +540,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
           "@id": "https://ytsort.lunarwerx.com/#app",
           "name": "YTSort",
           "datePublished": "2026-08-23",
-          "dateModified": "2026-12-21",
+          "dateModified": "2026-12-22",
           "description": "Reorder any YouTube playlist you own by video length, shortest or longest first, in seconds. Free bookmarklet, userscript, or Chrome extension. Made by LunarWerx.",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "Any (Chrome, Edge; also Firefox and others via a Tampermonkey/Violentmonkey userscript)",
@@ -570,7 +595,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
           "@id": "https://ytsort.lunarwerx.com/#site",
           "name": "YTSort",
           "url": "https://ytsort.lunarwerx.com/",
-          "dateModified": "2026-12-21",
+          "dateModified": "2026-12-22",
           "publisher": {
             "@id": "https://lunarwerx.com/#org"
           }
@@ -702,61 +727,99 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
 <header class="hero">
   <div class="wrap">
     <div class="hero-top">
-      <h1>Sort any YouTube playlist <span class="l2">by duration.</span></h1>
+      <h1>Sort any YouTube playlist by duration.</h1>
       <div class="hero-copy">
         <p class="sub" id="about">YTSort is a free bookmarklet, userscript or Chrome extension that reorders a YouTube playlist you own by video length, shortest or longest first, then verifies the result.</p>
         <div class="cta-row">
-          <a class="btn" id="cta" href="https://chromewebstore.google.com/detail/sort-youtube-playlist-by/aibpphcngilopehffbmfjmiakmhfpgec" target="_blank" rel="noopener"><svg width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#i-puzzle"/></svg>Get the Chrome extension</a>
+          <a class="btn main" id="cta" href="https://chromewebstore.google.com/detail/sort-youtube-playlist-by/aibpphcngilopehffbmfjmiakmhfpgec" target="_blank" rel="noopener"><svg width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#i-puzzle"/></svg>Get the Chrome extension</a>
           <a class="quiet" href="#install">Other ways to install</a>
         </div>
       </div>
     </div>
 
     <div class="demo" id="demo" data-state="messy" role="group" aria-label="Try it: a sample playlist you can sort">
-      <div class="d-head">
-        <div class="d-title">Sort playlist by duration</div>
-        <fieldset class="seg"><legend class="sr">Order</legend>
-          <label><input type="radio" name="mode" value="asc" checked>Shortest First</label>
-          <label><input type="radio" name="mode" value="desc">Longest First</label>
-        </fieldset>
-        <div class="d-go">
-          <button class="btn main" id="go" type="button"><svg width="13" height="14" viewBox="0 0 13 14" fill="currentColor" aria-hidden="true"><path d="M1 1.3v11.4a.8.8 0 0 0 1.2.7l9.9-5.7a.8.8 0 0 0 0-1.4L2.2.6A.8.8 0 0 0 1 1.3z"/></svg>Sort Videos</button>
-          <button class="btn" id="mix" type="button">Shuffle</button>
+      <div class="yt-side">
+        <img class="cover" id="cover" src="assets/demo/rally.webp" width="560" height="315" alt="Cover of the sample playlist" decoding="async">
+        <div class="yt-title">Watch later</div>
+        <div class="yt-owner">Alex Rivers</div>
+        <div class="yt-meta">8 videos · No views · Updated today</div>
+        <div class="yt-round" aria-hidden="true"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-4 5 5 5-5M5 20h14"/></svg></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></span></div>
+        <div class="yt-pills"><span class="pill play" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M2 1v12l11-6z"/></svg>Play all</span><button class="pill" id="mix" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3M3 18h3c2 0 3-2 4-4m3-4c1-2 3-4 5-4h3m-3-3 3 3-3 3m0 6 3 3-3 3"/></svg>Shuffle</button></div>
+
+        <div class="xp" id="xp">
+          <div class="xp-head">Sort playlist by duration <span>v5.3.2</span></div>
+          <div class="xp-body">
+            <div class="xp-row">
+              <select id="mode" aria-label="Order"><option value="asc">Shortest First</option><option value="desc">Longest First</option></select>
+              <select id="scope" aria-label="Which videos"><option>Sort all</option><option>Sort only loaded</option></select>
+            </div>
+            <div class="xp-row">
+              <button class="xp-btn primary" id="go" type="button">▶ Sort Videos</button>
+              <button class="xp-btn stop" id="stop" type="button">🛑 Stop Sort</button>
+            </div>
+            <div class="xp-row">
+              <button class="xp-btn ic" id="stats" type="button" aria-label="Playlist stats" title="Playlist stats (total, average, shortest, longest)">📊</button>
+              <button class="xp-btn ic" id="exp" type="button" aria-label="Export playlist as CSV" title="Export playlist as CSV">📥</button>
+              <button class="xp-btn ic" id="gear" type="button" aria-label="Settings" title="Settings">⚙️</button>
+              <button class="xp-btn ic" id="copy" type="button" aria-label="Copy log to clipboard" title="Copy log to clipboard">📋</button>
+            </div>
+            <div class="xp-status" id="st">Ready.</div>
+            <div class="xp-log" id="log" tabindex="0" aria-label="Log" hidden></div>
+            <div class="xp-brand">Made by <a href="https://lunarwerx.com/" target="_blank" rel="noopener">LunarWerx</a> · <a href="https://github.com/LunarWerxs" target="_blank" rel="noopener">GitHub</a></div>
+          </div>
         </div>
+        <a class="yt-get" href="https://chromewebstore.google.com/detail/sort-youtube-playlist-by/aibpphcngilopehffbmfjmiakmhfpgec" target="_blank" rel="noopener">Get it for your playlists</a>
       </div>
-      <div class="d-list">
-        <div id="under">
-          <div class="d-bar"><b>Sample playlist</b><span>8 videos, 2h 4m 1s</span></div>
-          <ol id="rows">
-            <li data-s="1754" style="--w:76.3%"><span class="th"><svg viewBox="0 0 96 54" aria-hidden="true"><rect width="96" height="54" fill="#1c2b4a"/><circle cx="76" cy="12" r="6" fill="#f7e7b4"/><path d="M0 36 22 18l16 13 14-10 22 15 22-8v26H0z" fill="#2c4470"/><rect y="33" width="78" height="13" fill="#c9503a"/><path d="M78 33h4c7 0 11 6 11 13H78z" fill="#c9503a"/><g fill="#ffe2a0"><path d="M5 36h9v5H5zM18 36h9v5h-9zM31 36h9v5h-9zM44 36h9v5h-9zM57 36h9v5h-9z"/></g><rect y="46" width="96" height="8" fill="#101a30"/></svg></span><span class="t">Night Train, Window Seat</span><span class="bar"><i></i></span><span class="d">29:14</span></li>
-            <li data-s="258" style="--w:11.2%"><span class="th"><svg viewBox="0 0 96 54" aria-hidden="true"><rect width="96" height="54" fill="#1f7a72"/><path d="M0 0h96v27H44L0 8z" fill="#2c9c90"/><path d="M0 8 44 27 0 46z" fill="#f3e6cf"/><g stroke="#f5d782" stroke-width="3" stroke-dasharray="3 3"><path d="M44 27h52"/><path d="M0 9l42 17M0 45l42-17"/></g><rect x="38" y="20" width="16" height="14" rx="4" fill="#e9b949"/><rect x="28" y="23.5" width="14" height="7" rx="3.5" fill="#c98f22"/></svg></span><span class="t">How Zippers Work</span><span class="bar"><i></i></span><span class="d">4:18</span></li>
-            <li data-s="485" style="--w:21.1%"><span class="th"><svg viewBox="0 0 96 54" aria-hidden="true"><rect width="96" height="54" fill="#e88a5a"/><rect width="96" height="22" fill="#d96f55"/><path d="M50 14 96 2v20z" fill="#ffe9ad"/><path d="M42 14 0 6v14z" fill="#ffe9ad" opacity=".5"/><path d="M42 18h8l4 28H38z" fill="#fff6e6"/><path d="M41 25h10l.9 6H40.2zM39.4 37h13.3l.8 6H38.5z" fill="#a83232"/><rect x="41" y="9" width="10" height="9" fill="#3a2230"/><path d="M39 9l7-5 7 5z" fill="#3a2230"/><path d="M0 45h96v9H0z" fill="#3c5a78"/></svg></span><span class="t">Why Lighthouses Blink</span><span class="bar"><i></i></span><span class="d">8:05</span></li>
-            <li data-s="2300" style="--w:100.0%"><span class="th"><svg viewBox="0 0 96 54" aria-hidden="true"><rect width="96" height="54" fill="#ead9b8"/><rect y="42" width="96" height="12" fill="#c9ae7e"/><g fill="#26222e"><path d="M4 38l26-6 2 7-26 6z"/><path d="M22 35l19-14 5 6-19 14z"/><path d="M40 38l10-22 7 3-10 22z"/><path d="M58 16h7v26h-7zM71 16h7v26h-7zM84 16h7v26h-7z"/></g><g fill="#fff"><circle cx="61.5" cy="22" r="1.5"/><circle cx="61.5" cy="35" r="1.5"/><circle cx="74.5" cy="22" r="1.5"/><circle cx="74.5" cy="33" r="1.5"/><circle cx="74.5" cy="37" r="1.5"/><circle cx="87.5" cy="22" r="1.5"/><circle cx="87.5" cy="35" r="1.5"/></g></svg></span><span class="t">The Longest Domino Run</span><span class="bar"><i></i></span><span class="d">38:20</span></li>
-            <li data-s="102" style="--w:4.4%"><span class="th"><svg viewBox="0 0 96 54" aria-hidden="true"><rect width="96" height="54" fill="#5b6d8f"/><rect x="30" y="6" width="36" height="48" fill="#ffd98a"/><path d="M30 6l22 6v42H30z" fill="#8a4b2e"/><path d="M34 13l13 3v11l-13-1zM34 31l13 0v15H34z" fill="#6f3a22"/><circle cx="48.5" cy="32" r="1.8" fill="#ffd98a"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M22 10l-7-4M21 17h-8M22 24l-7 4"/></g></svg></span><span class="t">Fix a Squeaky Door</span><span class="bar"><i></i></span><span class="d">1:42</span></li>
-            <li data-s="1290" style="--w:56.1%"><span class="th"><svg viewBox="0 0 96 54" aria-hidden="true"><rect width="96" height="54" fill="#f2b63d"/><path d="M26 24h44v16a9 9 0 0 1-9 9H35a9 9 0 0 1-9-9z" fill="#394a5e"/><rect x="22" y="20" width="52" height="6" rx="3" fill="#26333f"/><rect x="14" y="28" width="12" height="5" rx="2.5" fill="#26333f"/><rect x="70" y="28" width="12" height="5" rx="2.5" fill="#26333f"/><g fill="none" stroke="#fff6df" stroke-width="2.8" stroke-linecap="round"><path d="M38 15c-4-4 4-6 0-10M48 15c-4-4 4-6 0-10M58 15c-4-4 4-6 0-10"/></g></svg></span><span class="t">One Pot, Six Dinners</span><span class="bar"><i></i></span><span class="d">21:30</span></li>
-            <li data-s="485" style="--w:21.1%"><span class="th"><svg viewBox="0 0 96 54" aria-hidden="true"><rect width="96" height="54" fill="#7b5ea7"/><path d="M20 4h52l4 46H16z" fill="#fff8ea"/><path d="M36 46c-3-9-9-13-7-16 2-2 5 1 8 4l-2-17c0-4 5-4 5.5 0l1.5 10 1-13c.5-4 6-4 6 0v13l3-11c1-4 6-2.5 5.5 1L54 30l4-6c2-3 6-1 4.5 2.5C59 34 58 40 56 46" fill="none" stroke="#2c2640" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M68 44 84 18l5 3-16 26-6 2z" fill="#f0a63a"/></svg></span><span class="t">Drawing Hands, Badly</span><span class="bar"><i></i></span><span class="d">8:05</span></li>
-            <li data-s="767" style="--w:33.3%"><span class="th"><svg viewBox="0 0 96 54" aria-hidden="true"><rect width="96" height="54" fill="#23314a"/><circle cx="16" cy="12" r="2" fill="#dfe8ff"/><circle cx="80" cy="9" r="1.6" fill="#dfe8ff"/><circle cx="68" cy="17" r="1.2" fill="#dfe8ff"/><rect y="44" width="96" height="10" fill="#6d4630"/><path d="M18 44c-6-14 6-26 30-26s36 12 30 26z" fill="#d58a3f"/><path d="M18 44c-1-3-1.5-5-1.2-8 20 5 42 5 62.4 0 .3 3-.2 5-1.2 8z" fill="#b86f2b"/><g stroke="#f7d9a4" stroke-width="4" stroke-linecap="round"><path d="M34 30l6-7M46 30l6-8M58 30l6-7"/></g></svg></span><span class="t">Bread at 3 A.M.</span><span class="bar"><i></i></span><span class="d">12:47</span></li>
-          </ol>
-        </div>
-        <div class="prev" id="prev" role="group" aria-label="Dry run preview" hidden>
-          <div class="d-title">Dry Run preview <span id="prev-m"></span></div>
-          <div class="prev-c"><div><h4>Current</h4><ol id="p-now"></ol></div><div><h4>After sort</h4><ol id="p-then"></ol></div></div>
-          <div class="prev-b"><button class="btn sm" id="p-no" type="button">Cancel</button><button class="btn sm main" id="p-yes" type="button">Apply Sort</button></div>
-        </div>
+
+      <div class="yt-main">
+        <div class="yt-bar"><span class="chip" aria-hidden="true">Manual <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l4 4 4-4"/></svg></span><p>Sample playlist: made-up videos and channels. Press Sort Videos.</p></div>
+        <ol id="rows">
+          <li data-s="1754" data-tint="104,88,77"><span class="th"><img src="assets/demo/rally.webp" width="560" height="315" alt="" decoding="async"><span class="seen" style="--p:62%"></span><span class="d">29:14</span></span><span class="info"><span class="t">Gravel Stage Flat Out: Onboard and Roadside</span><span class="by">Northline Rally • 214K views • 3 days ago</span></span><svg class="dots" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></li>
+          <li data-s="258" data-tint="134,92,26"><span class="th"><img src="assets/demo/noodles.webp" width="560" height="315" alt="" decoding="async"><span class="d">4:18</span></span><span class="info"><span class="t">Garlic Butter Noodles in 4 Minutes</span><span class="by">Small Pan Kitchen • 1.3M views • 2 weeks ago</span></span><svg class="dots" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></li>
+          <li data-s="485" data-tint="96,100,68"><span class="th"><img src="assets/demo/dog.webp" width="560" height="315" alt="" decoding="async"><span class="seen" style="--p:35%"></span><span class="d">8:05</span></span><span class="info"><span class="t">Teach Your Dog to Wait at the Door</span><span class="by">Good Dog Workshop • 88K views • 5 months ago</span></span><svg class="dots" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></li>
+          <li data-s="2300" data-tint="102,88,53"><span class="th"><img src="assets/demo/saturn.webp" width="560" height="315" alt="" decoding="async"><span class="d">38:20</span></span><span class="info"><span class="t">Saturn's Rings Up Close: A Space Documentary</span><span class="by">Deep Orbit • 2.4M views • 1 year ago</span></span><svg class="dots" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></li>
+          <li data-s="102" data-tint="96,52,112"><span class="th"><img src="assets/demo/city.webp" width="560" height="315" alt="" loading="lazy" decoding="async"><span class="seen" style="--p:80%"></span><span class="d">1:42</span></span><span class="info"><span class="t">Rain on the City at Night</span><span class="by">Lowlight Walks • 41K views • 6 days ago</span></span><svg class="dots" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></li>
+          <li data-s="1290" data-tint="130,80,43"><span class="th"><img src="assets/demo/bench.webp" width="560" height="315" alt="" loading="lazy" decoding="async"><span class="d">21:30</span></span><span class="info"><span class="t">Building a Workbench That Never Wobbles</span><span class="by">Sawdust Sunday • 517K views • 4 months ago</span></span><svg class="dots" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></li>
+          <li data-s="485" data-tint="120,64,19"><span class="th"><img src="assets/demo/guitar.webp" width="560" height="315" alt="" loading="lazy" decoding="async"><span class="seen" style="--p:22%"></span><span class="d">8:05</span></span><span class="info"><span class="t">Fingerpicking for Complete Beginners</span><span class="by">Porch Strings • 906K views • 8 months ago</span></span><svg class="dots" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></li>
+          <li data-s="767" data-tint="131,88,85"><span class="th"><img src="assets/demo/hike.webp" width="560" height="315" alt="" loading="lazy" decoding="async"><span class="d">12:47</span></span><span class="info"><span class="t">Sunrise on the Ridge: A Solo Mountain Hike</span><span class="by">Trail and Thermos • 67K views • 12 hours ago</span></span><svg class="dots" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></li>
+        </ol>
       </div>
-      <div class="d-done">
-        <p><span class="st" id="st">Ready.</span> <span id="st2">Made-up videos, the extension's own sorting rules.</span></p>
-        <a class="btn main" href="https://chromewebstore.google.com/detail/sort-youtube-playlist-by/aibpphcngilopehffbmfjmiakmhfpgec" target="_blank" rel="noopener"><svg width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#i-puzzle"/></svg>Get it for your playlists</a>
-      </div>
-      <div class="d-opts">
-        <label class="chk"><input type="checkbox" id="dry">Dry run (preview before sorting)</label>
-        <label class="chk"><input type="checkbox" id="filt">Only sort videos within a length range</label>
-        <div class="rng" id="rng" data-off><label class="sr" for="mn">Min length in minutes</label><input id="mn" type="number" inputmode="numeric" min="0" step="1" value="5" disabled> to <label class="sr" for="mx">Max length in minutes</label><input id="mx" type="number" inputmode="numeric" min="0" step="1" value="25" disabled> minutes</div>
-      </div>
+
+      <dialog id="set" aria-labelledby="set-h">
+        <h3 id="set-h">⚙️ Settings</h3>
+        <label class="chk">Dry run (preview before sorting)<input type="checkbox" id="dry"></label>
+        <label class="chk">Only sort videos within a length range<input type="checkbox" id="filt"></label>
+        <div class="rng" id="rng" data-off><label for="mn">Min</label><input id="mn" type="number" inputmode="numeric" min="0" step="1" value="5" disabled><label for="mx">Max</label><input id="mx" type="number" inputmode="numeric" min="0" step="1" value="25" disabled> minutes</div>
+        <div class="dbtns"><button class="xp-btn" id="set-no" type="button">Cancel</button><button class="xp-btn primary" id="set-yes" type="button">Save Settings</button></div>
+      </dialog>
+      <dialog id="prev" aria-labelledby="prev-h">
+        <h3 id="prev-h">🔍 Dry Run - preview <span id="prev-m"></span></h3>
+        <div class="prev-c"><div><h4>Current</h4><ol id="p-now"></ol></div><div><h4>After sort</h4><ol id="p-then"></ol></div></div>
+        <div class="dbtns"><button class="xp-btn" id="p-no" type="button">Cancel</button><button class="xp-btn primary" id="p-yes" type="button">✓ Apply Sort</button></div>
+      </dialog>
       <div class="sr" id="say" role="status" aria-live="polite"></div>
     </div>
   </div>
 </header>
+
+<section id="screens">
+  <div class="wrap">
+    <h2>Everything in one small panel.</h2>
+    <p class="lead">Real captures of the extension's own code, run on a test playlist page with made-up videos.</p>
+    <div class="shots">
+      <figure><img src="assets/panel-sorted.webp" width="760" height="824" alt="The YTSort panel after a sort: Done, 7 moves, verified, with its log" decoding="async"><figcaption><b>After a sort.</b> The status line and log say what moved and that the order was checked.</figcaption></figure>
+      <figure><img src="assets/panel-dryrun.webp" width="1200" height="515" alt="Dry run preview showing the current order beside the order after sorting" loading="lazy" decoding="async"><figcaption><b>Dry run.</b> The current order beside the new one, before anything moves.</figcaption></figure>
+    </div>
+    <div class="panels">
+      <figure class="cmp" id="cmp">
+        <div class="pics"><img src="assets/panel-light.webp" width="760" height="788" alt="The YTSort panel in light mode, showing playlist duration stats" loading="lazy" decoding="async"><img src="assets/panel-dark.webp" width="760" height="788" alt="The same YTSort panel in dark mode" loading="lazy" decoding="async"></div>
+        <label>Light<input type="range" min="0" max="100" value="50" aria-label="Slide between the light and dark panel">Dark</label>
+        <figcaption><b>Light or dark.</b> The panel reading a playlist's stats, following YouTube's theme.</figcaption>
+      </figure>
+      <figure class="setp"><img src="assets/panel-settings.webp" width="944" height="884" alt="YTSort settings: dry run, refresh after sorting, length range, pacing, API batch size, missing-video tolerance and log" loading="lazy" decoding="async"><figcaption><b>Settings.</b> Behind the gear button.</figcaption></figure>
+    </div>
+  </div>
+</section>
 
 <section id="features" class="band">
   <div class="wrap">
@@ -791,16 +854,16 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
       <article class="feat s12">
         <div class="sc stats"><dl aria-label="The sample playlist's numbers"><div><dt>Total</dt><dd>2h 4m 1s</dd></div><div><dt>Average</dt><dd>15m 30s</dd></div><div><dt>Shortest</dt><dd>1:42</dd></div><div><dt>Longest</dt><dd>38:20</dd></div></dl>
         <div class="csv"><pre id="csv" tabindex="0" aria-label="Sample CSV">Position,Title,Duration,URL
-1,"Night Train, Window Seat",00:29:14,
-2,How Zippers Work,00:04:18,
-3,Why Lighthouses Blink,00:08:05,
-4,The Longest Domino Run,00:38:20,
+1,Gravel Stage Flat Out: Onboard and Roadside,00:29:14,
+2,Garlic Butter Noodles in 4 Minutes,00:04:18,
+3,Teach Your Dog to Wait at the Door,00:08:05,
+4,Saturn's Rings Up Close: A Space Documentary,00:38:20,
 …</pre><button class="btn sm" id="dl" type="button">Download this sample CSV</button></div></div>
         <h3>Stats &amp; CSV</h3>
         <p>Total, average, shortest and longest at a glance. Export the whole list to CSV.</p>
       </article>
       <article class="feat s5">
-        <div class="sc tie" data-sc aria-hidden="true"><b><span class="sf">Shortest First</span><span class="lf">Longest First</span></b><div class="r rs"><u>H</u><span>How Zippers Work</span><span>4:18</span></div><div class="r tw"><u>D</u><span>Drawing Hands</span><span>8:05</span></div><div class="r tw"><u>W</u><span>Why Lighthouses</span><span>8:05</span></div><div class="r rl"><u>T</u><span>The Longest Domino</span><span>38:20</span></div></div>
+        <div class="sc tie" data-sc aria-hidden="true"><b><span class="sf">Shortest First</span><span class="lf">Longest First</span></b><div class="r rs"><u>G</u><span>Garlic Butter Noodles</span><span>4:18</span></div><div class="r tw"><u>F</u><span>Fingerpicking</span><span>8:05</span></div><div class="r tw"><u>T</u><span>Teach Your Dog</span><span>8:05</span></div><div class="r rl"><u>S</u><span>Saturn's Rings</span><span>38:20</span></div></div>
         <h3>Either direction</h3>
         <p>Shortest-first or longest-first, with an alphabetical tiebreaker for equal-length videos.</p>
       </article>
@@ -809,20 +872,6 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
         <h3>Drag fallback</h3>
         <p>If the fast path is ever unavailable, it falls back to a verified drag-and-drop engine.</p>
       </article>
-    </div>
-  </div>
-</section>
-
-<section id="screens">
-  <div class="wrap">
-    <h2>Everything in one small panel.</h2>
-    <p class="lead">The real panel, reading the sample playlist. It matches YouTube's theme automatically.</p>
-    <div class="panels">
-      <div class="cmp" id="cmp">
-        <div class="pics"><img src="assets/panel-light.webp" width="760" height="788" alt="The YTSort panel in light mode, showing playlist duration stats" loading="lazy" decoding="async"><img src="assets/panel-dark.webp" width="760" height="788" alt="The same YTSort panel in dark mode" loading="lazy" decoding="async"></div>
-        <label>Light<input type="range" min="0" max="100" value="50" aria-label="Slide between the light and dark panel">Dark</label>
-      </div>
-      <div class="setp"><img src="assets/panel-settings.webp" width="944" height="884" alt="YTSort settings: dry run, refresh after sorting, length range, pacing, API batch size, missing-video tolerance and log" loading="lazy" decoding="async"></div>
     </div>
   </div>
 </section>
@@ -1002,7 +1051,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
       <a href="https://quickdictate.lunarwerx.com" target="_blank" rel="noopener">QuickDictate</a>
       <a href="https://devwebui.lunarwerx.com" target="_blank" rel="noopener">DevWebUI</a>
     </div>
-    <div class="madeby">Made by <a href="https://lunarwerx.com" target="_blank" rel="noopener">LunarWerx</a> · <a href="https://github.com/LunarWerxs" target="_blank" rel="noopener">github.com/LunarWerxs</a> · GPL-2.0. Not affiliated with YouTube or Google. · <span class="updated">Last updated: <time datetime="2026-12-21">2026-12-21</time></span></div>
+    <div class="madeby">Made by <a href="https://lunarwerx.com" target="_blank" rel="noopener">LunarWerx</a> · <a href="https://github.com/LunarWerxs" target="_blank" rel="noopener">github.com/LunarWerxs</a> · GPL-2.0. Not affiliated with YouTube or Google. · <span class="updated">Last updated: <time datetime="2026-12-22">2026-12-21</time></span></div>
   </div>
 </footer>
 
@@ -1054,22 +1103,33 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
     return out;
   }
 
-  /* ---- the sample playlist ---- */
-  var demo = $('#demo'), rows = $('#rows'), go = $('#go'), mix = $('#mix');
+  /* ---- the sample playlist, driven the way the extension's panel is ---- */
+  var demo = $('#demo'), rows = $('#rows'), go = $('#go'), mix = $('#mix'), logEl = $('#log'), setBox = $('#set'), prevBox = $('#prev');
   var vids = all('li', rows).map(function (li) {
     return { li: li, sec: +li.dataset.s, title: $('.t', li).textContent, time: $('.d', li).textContent };
   });
-  var running = false, stop = false;
+  var running = false, stop = false, logs = [];
   function order() { return all('li', rows).map(function (li) { return vids.filter(function (v) { return v.li === li; })[0]; }); }
   function minutes(id, d) { var n = parseInt($(id).value, 10); return (isNaN(n) || n < 0 ? d : n) * 60; }
   function settings() {
     var a = minutes('#mn', 0), b = minutes('#mx', 600);
-    return { mode: $('input[name=mode]:checked').value, filter: $('#filt').checked, min: Math.min(a, b), max: Math.max(a, b) };
+    return { mode: $('#mode').value, filter: $('#filt').checked, min: Math.min(a, b), max: Math.max(a, b) };
   }
-  function tell(a, b) { $('#st').textContent = a; $('#st2').textContent = b || ''; }
+  function tell(a) { $('#st').textContent = a; }
+  function log(m) {
+    var d = new Date(), line = '[' + two(d.getHours()) + ':' + two(d.getMinutes()) + ':' + two(d.getSeconds()) + '] ' + m;
+    logs.push(line); logEl.hidden = false;
+    var el = document.createElement('div'); el.textContent = line; logEl.appendChild(el); logEl.scrollTop = logEl.scrollHeight;
+  }
   function say(t) { var s = $('#say'); s.textContent = ''; setTimeout(function () { s.textContent = t; }, 60); }
   function state(s) { demo.dataset.state = s; }
   function count(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  // As on YouTube, the cover and its tint follow the first video in the list.
+  function cover() {
+    var first = order()[0].li;
+    $('#cover').src = $('img', first).getAttribute('src');
+    demo.style.setProperty('--tint', first.dataset.tint);
+  }
 
   // Move rows in the real list, then let each slide from where it was.
   function reorder(change, ms) {
@@ -1085,44 +1145,54 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
   function place(v, j) {
     vids.forEach(function (o) { o.li.classList.toggle('lift', o === v); });
     reorder(function () { rows.removeChild(v.li); rows.insertBefore(v.li, rows.children[j] || null); }, 480);
+    cover();
   }
   function spoken(sec) { var m = Math.floor(sec / 60), s = sec % 60; return count(m, 'minute') + (s ? ' ' + count(s, 'second') : ''); }
-  // Pressed low on the screen (a phone, mostly): bring the whole list up so the moves can be seen.
+  // On a phone the list sits under the panel: bring both up so the moves can be seen.
   function inView() {
-    var top = demo.getBoundingClientRect().top - 76;
-    if (top > 8 && rows.getBoundingClientRect().bottom > window.innerHeight) window.scrollBy({ top: top, behavior: calmQ.matches ? 'auto' : 'smooth' });
+    if (window.innerWidth >= 900) return;
+    var top = $('#xp').getBoundingClientRect().top - 72;
+    if (top > 8) window.scrollBy({ top: top, behavior: calmQ.matches ? 'auto' : 'smooth' });
   }
   function busy(on) {
     running = on; stop = false;
     go.setAttribute('aria-disabled', on ? 'true' : 'false');
-    mix.textContent = on ? 'Stop Sort' : 'Shuffle';
+    mix.disabled = on;
     if (on) state('running');
   }
+  function unmark() { vids.forEach(function (v) { v.li.classList.remove('ok'); }); }
   async function sort(s) {
     var target = plan(order(), s), todo = moves(order(), target), done = 0;
-    vids.forEach(function (v) { v.li.classList.remove('ok'); });
-    busy(true); inView();
+    unmark(); busy(true); inView();
+    log('⚡ Reading playlist…'); log('📊 ' + vids.length + ' videos. Sorting…'); tell('Sorting…');
+    await wait(250);
     for (var i = 0; i < todo.length && !stop; i++) {
-      tell('Sorting… ' + (i + 1) + '/' + todo.length);
+      tell('Sorting (API)… ' + (i + 1) + '/' + todo.length);
       place(todo[i][0], todo[i][1]); done++;
       await wait(330);
     }
     await wait(200);
     vids.forEach(function (v) { v.li.classList.remove('lift'); });
     if (stop) {
-      busy(false); state('messy');
-      tell('Sort cancelled.', count(done, 'move') + ' applied before stopping.');
+      busy(false); state('messy'); tell('Cancelled');
+      log('⛔ Sort cancelled by user. ' + done + ' API moves were applied before stopping.');
       say('Sort cancelled. ' + count(done, 'move') + ' applied before stopping.');
       return;
     }
-    tell('Checking the new order…');
     for (var k = 0; k < target.length; k++) {
       if (key(target[k], s) === target[k].sec) target[k].li.classList.add('ok');
       await wait(55);
     }
     busy(false); state('sorted'); csv();
     var how = s.mode === 'asc' ? 'shortest first' : 'longest first';
-    tell('Sort complete!', todo.length ? count(todo.length, 'move') + ', ' + how + '. Now a playlist of yours.' : 'It was already in order (0 moves).');
+    if (todo.length) {
+      tell('Done (API) - ' + todo.length + ' moves, verified');
+      log('✅ Sort complete! ' + todo.length + ' API moves applied and re-verified against the server (' + vids.length + ' videos).');
+      log('⚠️ Keep the playlist sort on "Manual" to preserve this order.');
+    } else {
+      tell('Done - already sorted');
+      log('✅ Sort complete! Playlist was already in order (0 moves).');
+    }
     say((todo.length ? 'Sort complete, ' + how + ', ' + count(todo.length, 'move') : 'Already in order, 0 moves') + '. New order: ' +
       target.map(function (v, n) { return (n + 1) + ', ' + v.title + ', ' + spoken(v.sec); }).join('; ') + '.');
   }
@@ -1131,12 +1201,8 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
     ol.textContent = '';
     list.forEach(function (v) {
       var li = document.createElement('li'), t = document.createElement('b'), d = document.createElement('span');
-      t.textContent = v.title; d.textContent = v.time; li.append(t, d); ol.append(li);
+      t.textContent = v.title; d.textContent = '(' + v.time + ')'; li.append(t, d); ol.append(li);
     });
-  }
-  function preview(show) {
-    $('#prev').hidden = !show; $('#under').inert = show;
-    if (show) $('#p-yes').focus({ preventScroll: true }); else go.focus({ preventScroll: true });
   }
   go.addEventListener('click', function () {
     if (running) return;
@@ -1144,30 +1210,50 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
     if (!$('#dry').checked) { sort(s); return; }
     $('#prev-m').textContent = s.mode === 'asc' ? '(Shortest First)' : '(Longest First)';
     fill($('#p-now'), order()); fill($('#p-then'), plan(order(), s));
-    tell('Dry run: nothing has moved yet.'); say('Dry run preview open. Nothing has moved yet.');
-    preview(true); inView();
+    log('🔍 Dry Run enabled - showing preview (no changes yet).');
+    prevBox.returnValue = ''; prevBox.showModal();
   });
-  $('#p-yes').addEventListener('click', function () { preview(false); sort(settings()); });
-  function cancelDry() { preview(false); tell('Dry run cancelled.', 'No changes made.'); say('Dry run cancelled, no changes made.'); }
-  $('#p-no').addEventListener('click', cancelDry);
-  demo.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#prev').hidden) cancelDry(); });
+  $('#p-yes').addEventListener('click', function () { prevBox.close('apply'); sort(settings()); });
+  $('#p-no').addEventListener('click', function () { prevBox.close(); });
+  prevBox.addEventListener('close', function () { if (prevBox.returnValue !== 'apply') { log('🚫 Dry run cancelled - no changes made.'); say('Dry run cancelled, no changes made.'); } });
+  $('#stop').addEventListener('click', function () { if (running) { stop = true; log('⏹ Stopping…'); } else log('Nothing to stop.'); });
+
+  var kept;
+  function range() { var on = $('#filt').checked; $('#rng').toggleAttribute('data-off', !on); $('#mn').disabled = $('#mx').disabled = !on; }
+  $('#gear').addEventListener('click', function () { kept = [$('#dry').checked, $('#filt').checked, $('#mn').value, $('#mx').value]; setBox.returnValue = ''; setBox.showModal(); });
+  $('#filt').addEventListener('change', range);
+  $('#set-yes').addEventListener('click', function () { setBox.close('save'); if (!running) { state('messy'); tell('Ready.'); } });
+  $('#set-no').addEventListener('click', function () { setBox.close(); });
+  setBox.addEventListener('close', function () {
+    if (setBox.returnValue === 'save') return;
+    $('#dry').checked = kept[0]; $('#filt').checked = kept[1]; $('#mn').value = kept[2]; $('#mx').value = kept[3]; range();
+  });
+  $('#mode').addEventListener('change', function () { if (!running) { state('messy'); tell('Ready.'); } });
+
   mix.addEventListener('click', function () {
-    if (running) { stop = true; return; }
-    if (!$('#prev').hidden) preview(false);
+    if (running) return;
     var best = null, want = plan(order(), settings());
     for (var i = 0; i < 40; i++) {
       var o = order().sort(function () { return Math.random() - .5; });
       if (!best || moves(o, want).length > moves(best, want).length) best = o;
     }
-    vids.forEach(function (v) { v.li.classList.remove('ok'); });
+    unmark();
     reorder(function () { best.forEach(function (v) { rows.append(v.li); }); }, 600);
-    state('messy'); tell('Shuffled.', 'Sort it again.'); say('Playlist shuffled.'); csv();
+    cover(); state('messy'); tell('Ready.'); say('Playlist shuffled.'); csv();
   });
-  demo.addEventListener('change', function (e) {
-    var on = $('#filt').checked;
-    $('#rng').toggleAttribute('data-off', !on); $('#mn').disabled = $('#mx').disabled = !on;
-    if (!running && e.target.id !== 'dry') { state('messy'); tell('Ready.', 'Press Sort Videos to apply it.'); }
-    if (!$('#prev').hidden) preview(false);
+
+  function clock(sec) { var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60); return (h ? h + ':' + two(m) : m) + ':' + two(sec % 60); }
+  function long(sec) { var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60); return (h ? h + 'h ' : '') + m + 'm ' + (sec % 60) + 's'; }
+  $('#stats').addEventListener('click', function () {
+    var d = vids.map(function (v) { return v.sec; }), t = d.reduce(function (a, b) { return a + b; }, 0), bar = '━━━━━━━━━━━━━━━━━━━━';
+    ['📊 Analyzing playlist…', bar, '📊 PLAYLIST ANALYSIS', '📹 Videos analyzed: ' + d.length, '⏱️ Total duration: ' + long(t),
+      '   Average length: ' + long(Math.floor(t / d.length)), '   Shortest: ' + clock(Math.min.apply(null, d)) + '   Longest: ' + clock(Math.max.apply(null, d)), bar].forEach(log);
+  });
+  $('#exp').addEventListener('click', function () { log('📤 Exporting playlist…'); save(); });
+  $('#copy').addEventListener('click', function () {
+    var text = logs.join('\n');
+    if (!navigator.clipboard) { log('Copying is blocked here.'); return; }
+    navigator.clipboard.writeText(text).then(function () { log('✅ Log copied to clipboard.'); }, function () { log('Copying is blocked here.'); });
   });
 
   /* ---- CSV of the sample, in the extension's format ---- */
@@ -1180,12 +1266,13 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
     $('#csv').textContent = t.split('\n').slice(0, 5).join('\n') + '\n…';
     return t;
   }
-  $('#dl').addEventListener('click', function () {
+  function save() {
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv()], { type: 'text/csv;charset=utf-8;' }));
     a.download = 'ytsort-sample-playlist.csv'; a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-  });
+  }
+  $('#dl').addEventListener('click', save);
   csv();
 
   /* ---- 300 bars, in batches of 40 ---- */
@@ -1331,7 +1418,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
     var firstVisit = !w.localStorage.getItem(NEW_KEY);
     // Bump this build stamp whenever index.html changes materially - there is no build
     // step here to derive a version from automatically.
-    var SITE_BUILD = '2026-12-21';
+    var SITE_BUILD = '2026-12-22';
     var params = new URLSearchParams({ iid: id, v: SITE_BUILD });
     if (firstVisit) { params.set('new', '1'); }
     if (d.referrer) {
