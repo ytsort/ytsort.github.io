@@ -138,7 +138,8 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
   .themer .moon,[data-theme=light] .themer .sun{display:none}
   [data-theme=light] .themer .moon{display:block}
   @media(max-width:960px){.navlinks .hidesm{display:none!important}}
-  @media(max-width:359px){.navlinks .gh{display:none!important}.slab .btn{white-space:normal}.cta-row .btn{padding:0 16px}}
+  @media(max-width:480px){nav .wrap{padding:0 12px}.logo{font-size:23px;gap:7px}.navlinks{gap:2px}.navlinks .gh{display:none!important}.navlinks .btn{margin-left:2px;padding:0 11px;font-size:13.5px}}
+  @media(max-width:359px){.slab .btn{white-space:normal}.cta-row .btn{padding:0 16px}}
 
   /* hero and nav stay on YouTube's near black in both themes, so nothing clashes with the playlist */
   nav,.hero{--bg:#0f0f0f;--text:#f1f1f1;--muted:#aaa;--border:#272727;--border2:#525252;--surface:#212121;--surface2:#272727;--red-text:#ff7f66;background:var(--bg);color:var(--text);color-scheme:dark}
@@ -723,6 +724,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
       </a>
       <button class="themer" type="button" aria-label="Switch between light and dark"><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
       <a class="btn sm" href="#install">Install it</a>
+      <span style="display:inline-flex;align-items:center;gap:2px;flex-shrink:0"><lunarwerx-apps current="ytsort"></lunarwerx-apps><lunarwerx-signin></lunarwerx-signin></span>
     </div>
   </div>
 </nav>
@@ -1692,5 +1694,6 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
 })();
 </script>
 <!-- /LunarWerx Discord badge -->
+<script defer src="https://lunarwerx.com/launcher.js"></script>
 </body>
 </html>
